@@ -20,7 +20,7 @@ def write_results_to_csv(csv_file_path, file_hashes, error_logs, empty_files,
         hash_algorithm: Name of the hash algorithm used
         recursion_threshold: Recursion threshold value used
     """
-    with io.open(csv_file_path, 'w', newline='', encoding='utf-8') as file:
+    with io.open(csv_file_path, 'w', newline='', encoding='utf-8-sig') as file:
         writer = csv.writer(file)
 
         # Write the catalog header to the CSV file

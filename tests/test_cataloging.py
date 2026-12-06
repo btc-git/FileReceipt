@@ -18,6 +18,7 @@ from filereceipt.csv_writer import (
     write_results_to_csv,
 )
 from filereceipt.hashing import HashingThread
+from filereceipt.ui.dialogs import AboutTransparencyDialog
 from filereceipt.ui.main_window import MainWindow
 
 
@@ -218,14 +219,39 @@ class CatalogingTests(unittest.TestCase):
                 input_size=8,
             )
 
-            with open(csv_path, newline="", encoding="utf-8") as file:
+            with open(csv_path, newline="", encoding="utf-8-sig") as file:
                 first_column = [
                     row[0] for row in csv.reader(file) if row
                 ]
 
             self.assertIn("Duplicate Groups: 1", first_column)
             self.assertNotIn("Files With Duplicates: 1", first_column)
-            self.assertIn("FileReceipt Version: 1.5.3", first_column)
+            self.assertIn("FileReceipt Version: 1.5.4", first_column)
+
+    def test_csv_uses_utf8_bom_and_preserves_unicode_filenames(self):
+        with tempfile.TemporaryDirectory() as root:
+            csv_path = os.path.join(root, "report.csv")
+            file_name = "Résumé – “final”.txt"
+            file_path = os.path.join(root, file_name)
+
+            write_results_to_csv(
+                csv_path,
+                [[file_path, "hash", 1]],
+                [],
+                [],
+                [],
+                "SHA256",
+                1000,
+                input_size=1,
+            )
+
+            with open(csv_path, "rb") as file:
+                self.assertEqual(file.read(3), b"\xef\xbb\xbf")
+            with open(csv_path, newline="", encoding="utf-8-sig") as file:
+                rows = list(csv.reader(file))
+
+            self.assertEqual(rows[1][1], file_name)
+            self.assertEqual(rows[1][2], os.path.normpath(file_path))
 
 
 class HelpGuidanceTests(unittest.TestCase):
@@ -290,6 +316,32 @@ class HelpGuidanceTests(unittest.TestCase):
                         "Issues are public. Redact sensitive details from any information, "
                         "screenshots, or logs you submit.",
                     )
+
+    def test_about_dialog_discloses_status_and_ai_assistance(self):
+        dialog = AboutTransparencyDialog()
+        self.addCleanup(dialog.close)
+        text = " ".join(label.text() for label in dialog.findChildren(QLabel))
+
+        self.assertEqual(dialog.windowTitle(), "About FileReceipt")
+        self.assertIn("FileReceipt v1.5.4", text)
+        self.assertIn("Development Version - For Testing Only", text)
+        self.assertIn("developed with AI assistance", text)
+        self.assertIn("does not use AI", text)
+        self.assertIn("Verify important results independently", text)
+
+    def test_footer_has_about_transparency_link(self):
+        with patch.object(MainWindow, "check_long_paths_enabled", return_value=True):
+            window = MainWindow()
+        self.addCleanup(window.close)
+
+        about_label = next(
+            label for label in window.findChildren(QLabel)
+            if "About / Transparency" in label.text()
+        )
+        self.assertTrue(
+            about_label.textInteractionFlags() & Qt.LinksAccessibleByMouse
+        )
+        self.assertFalse(about_label.openExternalLinks())
 
 
 class IconTests(unittest.TestCase):

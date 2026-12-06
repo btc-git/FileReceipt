@@ -5,7 +5,7 @@ This application was developed with AI assistance and has undergone human review
 
 ---
 
-### * Version 1.5.3 is under development and testing. (11/15/2026) *
+### * Version 1.5.4 is under development and testing. (12/6/2026) *
 
 **Found a bug, have a feature request, or need help using the app?**
 [View open issues](https://github.com/btc-git/FileReceipt/issues) or
@@ -20,7 +20,7 @@ Having a record of files transferred between parties can be useful for coordinat
 Click [here](https://github.com/btc-git/FileReceipt/releases/latest) to download the latest version.
 
 <p align="center">
-  <img src="https://crimlawtech.com/FileReceiptScreenshot2.PNG" alt="FileReceipt Screenshot" width="90%">
+  <img src="screenshots/FileReceipt-v1.5.4.png" alt="FileReceipt v1.5.4 main window" width="90%">
 </p>
 
 ### FileReceipt records the following information for each file:
@@ -90,7 +90,7 @@ Visit the following pages for information and instructions on enabling "Long Fil
 ## Download (for most users)
 
 Download the latest version of FileReceipt on GitHub [here](https://github.com/btc-git/FileReceipt/releases/latest).
-- You may receive a [warning](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/) when you run the program for the first time. To bypass the warning, click 'More info' and then 'Run anyway.' The program has been submitted to Microsoft and cleared their Smart Screen security analysis, which should make the warnings go away eventually.
+- `FileReceipt.exe` is currently unsigned. Windows may show a [Microsoft Defender SmartScreen warning](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/) or identify the publisher as unknown. Download the executable only from the official FileReceipt GitHub release and verify its SHA-256 against the value in the release notes. If the source and hash are correct, click **More info** and then **Run anyway** to continue. Do not bypass the warning for an executable from another source or with a mismatched hash.
 
 ## Build (for developers)
 
@@ -128,6 +128,8 @@ python -m unittest discover -s tests -v
 ```
 
 ## Update History
+12/6/2026 - Released v1.5.4 with a UTF-8 byte-order mark so spreadsheet applications correctly recognize Unicode file and folder names. Added an in-app About / Transparency dialog and clarified unsigned-executable guidance.
+
 11/15/2026 - Improved icon sharpness with native sizes from 16 to 256 pixels while preserving the original artwork.
 
 11/15/2026 - Added GitHub issue-reporting guidance below the development notice and compact documentation, report, and issue-list links in the application footer, with privacy guidance on hover.

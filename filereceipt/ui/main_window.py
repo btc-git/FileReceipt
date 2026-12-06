@@ -14,7 +14,7 @@ from ..hashing import HashingThread
 from ..csv_writer import write_results_to_csv
 from .dialogs import (
     LongPathsMessageBox, HashInfoMessageBox, ThresholdInfoMessageBox,
-    LicenseMessageBox, FinishedMessageBox
+    LicenseMessageBox, AboutTransparencyDialog, FinishedMessageBox
 )
 from .widgets import DropZone, FileList
 
@@ -305,6 +305,13 @@ class MainWindow(QWidget):
         # Add a stretchable space to push the next widgets to the center
         bottom_toolbar_layout.addStretch(1)
 
+        about_label = QLabel('<a href="#">About / Transparency</a>')
+        about_label.setOpenExternalLinks(False)
+        about_label.setTextFormat(Qt.RichText)
+        about_label.setTextInteractionFlags(Qt.TextBrowserInteraction)
+        about_label.linkActivated.connect(self.show_about_transparency)
+        bottom_toolbar_layout.addWidget(about_label)
+
         # Create a QLabel for the version and license information
         version_label = QLabel('License: <a href="#">GNU GPLv3</a>')
         # Don't allow external links
@@ -315,6 +322,11 @@ class MainWindow(QWidget):
         version_label.linkActivated.connect(self.show_license)
         # Add the version label to the bottom toolbar layout
         bottom_toolbar_layout.addWidget(version_label)
+
+    def show_about_transparency(self):
+        """Show application status and development transparency."""
+        message_box = AboutTransparencyDialog(self)
+        message_box.exec_()
 
     def show_long_paths_message_box(self):
         """Show long paths information message box."""

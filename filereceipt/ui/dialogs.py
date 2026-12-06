@@ -6,6 +6,7 @@ from PyQt5.QtWidgets import (
 from PyQt5.QtCore import Qt, QSize
 from PyQt5.QtGui import QIcon
 from ..utils import resource_path
+from ..version import __version__
 
 
 class LongPathsMessageBox(QDialog):
@@ -265,6 +266,57 @@ class LicenseMessageBox(QDialog):
         window_width = int(screen_geometry.width() * 0.4)
         window_height = int(screen_geometry.height() * 0.6)
         self.resize(QSize(window_width, window_height))
+
+
+class AboutTransparencyDialog(QDialog):
+    """Dialog that displays application status and development transparency."""
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setWindowTitle('About FileReceipt')
+        self.setWindowFlags(
+            self.windowFlags() & ~Qt.WindowContextHelpButtonHint
+        )
+        self.setWindowIcon(QIcon(resource_path("fricon.ico")))
+
+        layout = QVBoxLayout(self)
+
+        title_label = QLabel(f'<b>FileReceipt v{__version__}</b>')
+        title_label.setStyleSheet("font-size: 13pt;")
+        layout.addWidget(title_label)
+
+        status_label = QLabel(
+            '<b>Development Version - For Testing Only</b><br><br>'
+            'FileReceipt is under active development and testing. Verify '
+            'important results independently.<br><br>'
+            'This application was developed with AI assistance and has '
+            'undergone human review and testing. The application itself '
+            'does not use AI. As with any AI-assisted software, additional '
+            'scrutiny and verification are recommended before critical use.'
+        )
+        status_label.setWordWrap(True)
+        status_label.setStyleSheet("font-size: 11pt;")
+        layout.addWidget(status_label)
+
+        link_label = QLabel(
+            'See the <a href="https://github.com/btc-git/FileReceipt">'
+            'FileReceipt GitHub repository</a> for source code, documentation, '
+            'limitations, and releases.'
+        )
+        link_label.setWordWrap(True)
+        link_label.setTextInteractionFlags(Qt.TextBrowserInteraction)
+        link_label.setOpenExternalLinks(True)
+        link_label.setStyleSheet("font-size: 11pt;")
+        layout.addWidget(link_label)
+
+        button_layout = QHBoxLayout()
+        button_layout.addStretch(1)
+        close_button = QPushButton('Close')
+        close_button.clicked.connect(self.accept)
+        button_layout.addWidget(close_button)
+        button_layout.addStretch(1)
+        layout.addLayout(button_layout)
+
+        self.setMinimumWidth(520)
 
 
 class FinishedMessageBox(QDialog):
